@@ -21,7 +21,12 @@ export function hasSearchMatch(text: string, query: SearchTerms): boolean {
 export function searchExcerpt(text: string, query: SearchTerms, length = 180): string {
   const match = searchPattern(query)?.exec(text);
   if (!match || text.length <= length) return text;
-  const start = Math.max(0, match.index - 55);
-  const end = Math.min(text.length, Math.max(start + length, match.index + match[0].length));
+  // Keep the search match intact, expanding either edge to a grapheme boundary.
+  const left = Math.max(0, match.index - 55);
+  const right = Math.min(text.length, Math.max(left + length, match.index + match[0].length));
+  const segments = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text);
+  const start = segments.containing(left)?.index ?? left;
+  const last = segments.containing(right - 1);
+  const end = last ? last.index + last.segment.length : right;
   return `${start ? "…" : ""}${text.slice(start, end)}${end < text.length ? "…" : ""}`;
 }

@@ -25,3 +25,12 @@ test("collapsed-card excerpts keep a late summary match visible without altering
   assert.ok(excerpt.length <= 182);
   assert.equal(searchExcerpt("完整短摘要", ["短摘要"]), "完整短摘要");
 });
+
+test("excerpt boundaries retain whole emoji, combining characters and mixed-language keywords", () => {
+  for (const cluster of ["😀", "👩‍💻", "e\u0301"]) {
+    const text = "甲".repeat(60) + cluster + "文".repeat(54) + "GEO" + "乙".repeat(230);
+    assert.ok(searchExcerpt(text, "GEO").startsWith("…" + cluster));
+    const tail = "AI搜索" + "文".repeat(175) + cluster + "more";
+    assert.ok(searchExcerpt(tail, "AI搜索").endsWith(cluster + "…"));
+  }
+});

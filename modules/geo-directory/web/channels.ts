@@ -1,23 +1,22 @@
 // The AI platforms readers follow, in the order the home page lists them. Each slug is a topic in
 // industry/topics.json, so its channel page is that topic's /topics/:slug list.
-// ¹úÄÚÆ½Ì¨ÅÅÇ°£¬¹úÍâÆ½Ì¨ÅÅºó£¬·şÎñÖĞÎÄÇø¶ÁÕß¡£
+// å›½å†…å¹³å°æ’å‰ï¼Œå›½å¤–å¹³å°æ’åï¼ŒæœåŠ¡ä¸­æ–‡åŒºè¯»è€…ã€‚
 export const CHANNELS = [
-  { slug: "doubao",     name: "¶¹°ü",          pattern: /¶¹°ü|Doubao/i },
+  { slug: "doubao",     name: "è±†åŒ…",          pattern: /è±†åŒ…|Doubao/i },
   { slug: "deepseek",   name: "DeepSeek",      pattern: /DeepSeek/i },
-  { slug: "tencent",    name: "Ôª±¦",          pattern: /Ôª±¦|Yuanbao/i },
-  { slug: "baidu",      name: "ÎÄĞÄ / °Ù¶È",   pattern: /ÎÄĞÄ|°Ù¶È|Baidu|ERNIE/i },
-  { slug: "qwen",       name: "Ç§ÎÊ",          pattern: /Ç§ÎÊ|Í¨Òå|Qwen/i },
-  { slug: "kimi",       name: "Kimi",          pattern: /Kimi|ÔÂÖ®°µÃæ/i },
-  { slug: "google",     name: "Google",        pattern: /Google|¹È¸è|Gemini|AI Overviews?|AI Mode/i },
+  { slug: "tencent",    name: "å…ƒå®",          pattern: /å…ƒå®|Yuanbao/i },
+  { slug: "baidu",      name: "æ–‡å¿ƒ / ç™¾åº¦",   pattern: /æ–‡å¿ƒ|ç™¾åº¦|Baidu|ERNIE/i },
+  { slug: "qwen",       name: "åƒé—®",          pattern: /åƒé—®|é€šä¹‰|Qwen/i },
+  { slug: "kimi",       name: "Kimi",          pattern: /Kimi|æœˆä¹‹æš—é¢/i },
+  { slug: "google",     name: "Google",        pattern: /Google|è°·æ­Œ|Gemini|AI Overviews?|AI Mode/i },
   { slug: "openai",     name: "ChatGPT",       pattern: /ChatGPT|OpenAI|SearchGPT|GPTBot|OAI-SearchBot/i },
   { slug: "perplexity", name: "Perplexity",    pattern: /Perplexity/i },
-  { slug: "microsoft",  name: "Bing / Copilot",pattern: /Bing|±ØÓ¦|Copilot/i },
+  { slug: "microsoft",  name: "Bing / Copilot",pattern: /Bing|å¿…åº”|Copilot/i },
   { slug: "anthropic",  name: "Claude",        pattern: /Claude|Anthropic/i },
 ] as const;
 
 /** The platforms a headline names, by the original and the translated title; at most two. */
 export function itemChannels(...texts: Array<string | null | undefined>) {
-  const text = texts.filter(Boolean).join("
-");
+  const text = texts.filter(Boolean).join("\n");
   return CHANNELS.filter(channel => channel.pattern.test(text)).slice(0, 2);
 }
